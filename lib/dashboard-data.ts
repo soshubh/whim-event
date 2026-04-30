@@ -135,7 +135,7 @@ export async function getOverviewData(eventSlug: string) {
       eventOverview: {
         name: event.name,
         date: event.starts_at ? formatDate(event.starts_at) : "Date not set",
-        webhookBase: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/webhooks/`,
+        webhookBase: `${getAppBaseUrl()}/api/webhooks/`,
         stats: [
           { label: "Total leads", value: String(leads.length), detail: "From Supabase" },
           { label: "Checked in", value: String(checkedIn), detail: "Live lead status" },
@@ -227,6 +227,10 @@ function getFallbackOverview() {
     eventOverview: fallbackOverview,
     webhookSources: fallbackWebhooks,
   };
+}
+
+function getAppBaseUrl() {
+  return (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/+$/, "");
 }
 
 function getFallbackWebhooks() {

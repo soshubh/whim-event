@@ -12,7 +12,9 @@ type OverviewPageProps = {
 export default async function EventOverviewPage({ params }: OverviewPageProps) {
   const { eventSlug } = await params;
   const { eventOverview, webhookSources } = await getOverviewData(eventSlug);
-  const webhookUrl = `${eventOverview.webhookBase}${webhookSources[0]?.endpoint ?? "evt_fm26_primary"}`;
+  const webhookUrl = webhookSources[0]?.endpoint
+    ? `${eventOverview.webhookBase}${webhookSources[0].endpoint}`
+    : "";
 
   return <OverviewSections stats={eventOverview.stats} webhookUrl={webhookUrl} />;
 }

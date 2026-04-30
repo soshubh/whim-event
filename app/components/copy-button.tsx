@@ -3,15 +3,19 @@
 import { useState } from "react";
 
 export function CopyButton({
+  disabled = false,
   text,
   label = "Copy",
 }: {
+  disabled?: boolean;
   text: string;
   label?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
+    if (disabled || !text) return;
+
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -25,6 +29,7 @@ export function CopyButton({
     <button
       aria-label={`Copy ${label.toLowerCase()}`}
       className="button button-secondary copy-button"
+      disabled={disabled}
       onClick={handleCopy}
       type="button"
     >

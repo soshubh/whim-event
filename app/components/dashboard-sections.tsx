@@ -70,8 +70,8 @@ export function OverviewSections({
         <div className="webhook-card">
           <span>Primary webhook</span>
           <div className="webhook-url-row">
-            <code>{webhookUrl}</code>
-            <CopyButton label="Copy" text={webhookUrl} />
+            <code>{webhookUrl || "Create a webhook to generate an endpoint."}</code>
+            <CopyButton disabled={!webhookUrl} label="Copy" text={webhookUrl} />
           </div>
           <div className="webhook-actions">
             <Badge>JSON</Badge>
