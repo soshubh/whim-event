@@ -1,4 +1,5 @@
 import { updateEventNameAction } from "@/app/actions/event-actions";
+import { CopyButton } from "@/app/components/copy-button";
 import { Badge, Button, EmptyInput, Section, StatCard } from "@/app/components/ui";
 import type { EventRole } from "@/lib/authz";
 
@@ -68,7 +69,10 @@ export function OverviewSections({
         </div>
         <div className="webhook-card">
           <span>Primary webhook</span>
-          <code>{webhookUrl}</code>
+          <div className="webhook-url-row">
+            <code>{webhookUrl}</code>
+            <CopyButton label="Copy" text={webhookUrl} />
+          </div>
           <div className="webhook-actions">
             <Badge>JSON</Badge>
             <Badge>Form data</Badge>

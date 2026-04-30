@@ -434,12 +434,24 @@ td span {
 
 .webhook-card code {
   overflow: hidden;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   padding: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.webhook-url-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.copy-button {
+  min-width: 88px;
 }
 
 .stats-grid {
@@ -1034,5 +1046,9 @@ td span {
   .webhook-card code {
     white-space: normal;
     word-break: break-word;
+  }
+
+  .webhook-url-row {
+    grid-template-columns: 1fr;
   }
 }
